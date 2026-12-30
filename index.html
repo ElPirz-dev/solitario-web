@@ -48,13 +48,13 @@ const progress = document.getElementById('progress');
 const fail = (err) => {
 	console.error(err);
 	progress.remove();
-	message.textContent = 'No se pudo abrir el juego. Cierra la aplicación y vuelve a abrirla.';
+	message.textContent = 'No se pudo abrir el juego. Cierre la aplicación y vuelva a abrirla.';
 };
 const missing = Engine.getMissingFeatures({ threads: false });
 if (missing.length) {
 	fail(missing.join(', '));
 } else {
-	new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":90812,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
+	new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":103156,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
 		onProgress: (current, total) => { if (total > 0) { progress.max = total; progress.value = current; } },
 	}).then(() => statusBox.remove(), fail);
 }
