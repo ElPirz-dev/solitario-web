@@ -1,7 +1,7 @@
 // Keeps the whole game on the phone so it opens without internet.
 // Godot's own worker stores its two largest files only on the second visit.
 // tools/build_web.py fills in the version and the file list.
-const CACHE = 'solitario-012a287fa2ad';
+const CACHE = 'solitario-36f0aaff04c0';
 const FILES = ["icon-180.png", "icon-512.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.html", "index.js", "index.pck", "index.wasm", "manifest.json"];
 
 self.addEventListener('install', (event) => {
