@@ -31,9 +31,13 @@ body { background: #1F4D45; overflow: hidden; touch-action: none; -webkit-user-s
 <script src="index.js"></script>
 <script>
 // Read by game/main.gd: size in points and the areas iOS keeps for itself.
+// When the Home Screen app is drawn behind the clock, iOS 26 also blurs about 40 points below it.
+const BLUR = 36;
 window.screenInfo = () => {
 	const s = getComputedStyle(document.getElementById('safe'));
-	return { width: innerWidth, height: innerHeight, top: parseFloat(s.paddingTop) || 0, bottom: parseFloat(s.paddingBottom) || 0 };
+	let top = parseFloat(s.paddingTop) || 0;
+	if (navigator.standalone && top > 0) top += BLUR;
+	return { width: innerWidth, height: innerHeight, top, bottom: parseFloat(s.paddingBottom) || 0 };
 };
 let wakeLock = null;
 window.keepAwake = (on) => {
