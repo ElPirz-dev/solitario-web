@@ -1,3 +1,3 @@
-# Solitario
+# Kuina
 
 Juego de solitario para el iPhone.

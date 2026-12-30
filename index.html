@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#163832">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Solitario">
+<meta name="apple-mobile-web-app-title" content="Kuina">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Solitario</title>
+<title>Kuina</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-180.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -54,7 +54,7 @@ const missing = Engine.getMissingFeatures({ threads: false });
 if (missing.length) {
 	fail(missing.join(', '));
 } else {
-	new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":17188,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
+	new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18388,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
 		onProgress: (current, total) => { if (total > 0) { progress.max = total; progress.value = current; } },
 	}).then(() => statusBox.remove(), fail);
 }
